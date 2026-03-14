@@ -6,7 +6,8 @@
   "author": "gadfaria <gadfaria@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "dev": "nodemon src/index.js"
+    "dev": "nodemon src/index.js",
+    "start": "sucrase-node src/index.js"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.310.0",

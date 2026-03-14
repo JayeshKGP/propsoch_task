@@ -14,7 +14,7 @@ module.exports = {
         type: Sequelize.STRING,
       },
       email: {
-        allowNull: false,
+        allowNull: true,
         unique: true,
         type: Sequelize.STRING,
       },
@@ -22,15 +22,22 @@ module.exports = {
         allowNull: false,
         type: Sequelize.STRING,
       },
+      currency: {
+        allowNull: false,
+        type: Sequelize.STRING,
+        defaultValue: "INR",
+      },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: new Date(),
       },
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: new Date(),
+      },
+      deletedAt: {
+        allowNull: true,
+        type: Sequelize.DATE,
       },
     }),
 

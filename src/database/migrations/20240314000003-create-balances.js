@@ -2,40 +2,36 @@
 
 module.exports = {
   up: (queryInterface, Sequelize) =>
-    queryInterface.createTable("Addresses", {
+    queryInterface.createTable("Balances", {
       id: {
         allowNull: false,
         autoIncrement: true,
         primaryKey: true,
         type: Sequelize.INTEGER,
       },
-      city: {
+      owerId: {
         allowNull: false,
-        type: Sequelize.STRING,
+        type: Sequelize.INTEGER,
+        references: { model: "Users", key: "id" },
       },
-      state: {
+      owedToId: {
         allowNull: false,
-        type: Sequelize.STRING,
+        type: Sequelize.INTEGER,
+        references: { model: "Users", key: "id" },
       },
-      neighborhood: {
+      amountInINR: {
         allowNull: false,
-        type: Sequelize.STRING,
-      },
-      country: {
-        allowNull: false,
-        type: Sequelize.STRING,
+        type: Sequelize.DECIMAL(10, 2),
       },
       createdAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: new Date(),
       },
       updatedAt: {
         allowNull: false,
         type: Sequelize.DATE,
-        defaultValue: new Date(),
       },
     }),
 
-  down: (queryInterface) => queryInterface.dropTable("Addresses"),
+  down: (queryInterface) => queryInterface.dropTable("Balances"),
 };
